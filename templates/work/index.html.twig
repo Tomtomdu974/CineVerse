@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue - CinéVerse
+{% endblock %}
+
+{% block body %}
+	<div class="d-flex justify-content-between align-items-center mb-3">
+		<h1 class="h3">Catalogue CinéVerse</h1>
+
+		{% if app.user %}
+			<a href=" {{ path('app_work_new') }} " class="btn btn-primary btn-sm">+ Ajouter une œuvre</a>
+		{% endif %}
+	</div>
+
+	<div class="row g-3">
+		{% for work in works %}
+			<div class="col-md-4">
+				<div class="card bg-secondary text-light h-100">
+					<div class="card-body">
+						<h5 class="card-title">
+							{{ work.title }}
+						</h5>
+						<p class="card-subtitle mb-2 text-muted">
+						{{ work.type == 'movie' ? 'Film' : 'Série' }}
+							{% if work.releaseYear %}
+								•  {{ work.releaseYear }}
+							{% endif %}
+						</p>
+						{% if work.description %}
+							<p class="card-text small">
+								{{ work.description|slice(0, 120) }} ~ '...'
+							</p>
+						{% endif %}
+						<a href="{{ path('app_work_show', {id: work.id}) }}" class="btn btn-outline-light btn-sm">Détails</a>
+					</div>
+				</div>
+			</div>
+		{% else %}
+			<p>Aucune œuvre pour le moment.</p>
+		{% endfor %}
+	</div>
+{% endblock %}

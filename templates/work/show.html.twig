@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ work.title }}
+{% endblock %}
+
+{% block body %}
+	<h1>{{ work.title }}</h1>
+
+
+	{% for label, messages in app.flashes %}
+		{% for message in messages %}
+			<div class="alert alert-{{ label }}">
+				{{ message }}
+			</div>
+		{% endfor %}
+	{% endfor %}
+
+		<img src="{{ work.posteUrl }}" alt="{{ work.title }}">
+
+	<table class="table">
+		<tbody>
+			<tr>
+				<th>Title</th>
+				<td>{{ work.title }}</td>
+			</tr>
+			<tr>
+				<th>Type</th>
+				<td>{{ work.type }}</td>
+			</tr>
+			<tr>
+				<th>Release Year</th>
+				<td>{{ work.releaseYear }}</td>
+			</tr>
+			<tr>
+				<th>Description</th>
+				<td>{{ work.description }}</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h2>Critiques ({{ work.reviews|length }})</h2>
+
+	{% if work.reviews|length > 0 %}
+		<div class="reviews">
+			{% for review in work.reviews %}
+				<div class="review mb-3 p-3 border">
+					<p>
+						<strong>{{ review.user.username }}</strong>
+						- Note :
+						{{ review.rating }}/5</p>
+					<p>{{ review.comment }}</p>
+					<small class="text-muted">{{ review.createdAt|date('d/m/Y H:i') }}</small>
+				</div>
+			{% endfor %}
+		</div>
+	{% else %}
+		<p>Aucune critique pour le moment.</p>
+	{% endif %}
+
+	<div class="mt-3">
+		<a href="{{ path('app_work_index') }}" class="btn btn-secondary">Retour à la liste</a>
+		<a href="{{ path('app_work_edit', {'id': work.id}) }}" class="btn btn-warning">Modifier</a>
+
+		{% if app.user %}
+			{% set userHasReviewed = false %}
+			{% for review in work.reviews %}
+				{% if review.user.id == app.user.id %}
+					{% set userHasReviewed = true %}
+				{% endif %}
+			{% endfor %}
+
+			{% if userHasReviewed %}
+				<span class="text-muted">Vous avez déjà critiqué cette œuvre</span>
+			{% else %}
+				<a href="{{ path('app_new_review', {'workId': work.id}) }}" class="btn btn-primary">Écrire une critique</a>
+			{% endif %}
+		{% endif %}
+
+		{{ include('work/_delete_form.html.twig') }}
+	</div>
+{% endblock %}

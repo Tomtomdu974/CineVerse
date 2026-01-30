@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon espace - CinéVerse
+{% endblock %}
+
+{% block body %}
+	<h1>Mon espace CinéVerse</h1>
+
+	{% if user %}
+		<p>Connecté en tant que  {{ user.username }}
+		</p>
+	{% endif %}
+
+	<a href="{{ path('app_logout') }}">Se déconnecter</a>
+{% endblock %}
